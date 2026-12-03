@@ -28,8 +28,7 @@ app = Flask(__name__)
 # Secret Key
 # ==============================
 
-app.secret_key = "healthpredict_ai_secret_key"
-
+app.secret_key = os.environ.get("SECRET_KEY")
 # ==============================
 # DATABASE PATH
 # ==============================
