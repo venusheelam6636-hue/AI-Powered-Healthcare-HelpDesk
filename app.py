@@ -10,9 +10,16 @@ import os
 import pdfplumber
 import pytesseract
 import fitz
+import platform
+
+if platform.system() == "Windows":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+else:
+    pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
 from PIL import Image
 from io import BytesIO
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 from groq import Groq
 from datetime import datetime
 from config import GROQ_API_KEY
