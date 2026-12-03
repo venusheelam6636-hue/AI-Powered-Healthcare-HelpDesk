@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+{% block title %}Prediction Result | AI HealthCare HelpDesk{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="result-page">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <section class="result-header">
+
+        <div class="header-left">
+
+            <span class="result-badge">
+                <i class="fa-solid fa-brain"></i>
+                AI Prediction Complete
+            </span>
+
+            <h1>Disease Prediction Report</h1>
+
+            <p>
+                Our Artificial Intelligence model analyzed the symptoms you selected
+                and generated the following healthcare prediction report.
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="hero-circle">
+                <i class="fa-solid fa-heart-pulse hero-icon"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% if warning %}
+
+    <div class="alert alert-warning">
+        {{ warning }}
+    </div>
+
+    {% endif %}
+
+    <!-- =========================
+         DISEASE RESULT
+    ========================== -->
+
+    <section class="prediction-card">
+
+        <div class="prediction-icon">
+            <i class="fa-solid fa-stethoscope"></i>
+        </div>
+
+        <h3>Predicted Disease</h3>
+
+        <h1 class="disease-name">
+            {{ disease }}
+        </h1>
+
+        <span class="symptom-count">
+            <i class="fa-solid fa-list-check"></i>
+            {{ symptom_count }} Symptoms Selected
+        </span>
+
+    </section>
+
+    <!-- =========================
+         DOCTOR RECOMMENDATION
+    ========================== -->
+
+    <section class="prediction-card doctor-recommendation">
+
+        <div class="prediction-icon">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <h3>Recommended Doctor</h3>
+
+        <h1 class="disease-name">
+            {{ doctor_specialty }}
+        </h1>
+
+        <p>
+            Based on your predicted disease, our system suggests
+            consulting this medical specialist.
+        </p>
+
+        <a href="{{ url_for('doctors', specialty=doctor_specialty) }}"
+           class="btn-primary-custom">
+
+            <i class="fa-solid fa-calendar-check"></i>
+            Find Doctor & Book Appointment
+
+        </a>
+
+        <p style="font-size: 13px; margin-top: 12px;">
+            This is an automated preliminary suggestion, not a medical diagnosis.
+            Please consult a qualified healthcare professional.
+        </p>
+
+    </section>
+
+    <!-- =========================
+         HEALTH REPORT
+    ========================== -->
+
+    <div class="result-grid">
+
+        <!-- DESCRIPTION -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-book-medical"></i>
+                <h3>Disease Description</h3>
+            </div>
+
+            <div class="card-content">
+                {{ description }}
+            </div>
+
+        </div>
+
+        <!-- PRECAUTIONS -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-shield-heart"></i>
+                <h3>Precautions</h3>
+            </div>
+
+            <div class="card-content">
+
+                <ul class="result-list">
+
+                    {% for item in precautions %}
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        {{ item }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- MEDICATION -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-pills"></i>
+                <h3>Common Medication</h3>
+            </div>
+
+            <div class="card-content">
+                {{ medication }}
+            </div>
+
+        </div>
+
+        <!-- DIET -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-apple-whole"></i>
+                <h3>Recommended Diet</h3>
+            </div>
+
+            <div class="card-content">
+                {{ diet }}
+            </div>
+
+        </div>
+
+        <!-- WORKOUT -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-person-running"></i>
+                <h3>Lifestyle & Workout</h3>
+            </div>
+
+            <div class="card-content">
+                {{ workout }}
+            </div>
+
+        </div>
+
+        <!-- TOP 3 PREDICTIONS -->
+
+        <div class="info-card">
+
+            <div class="card-heading">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Top 3 Predictions</h3>
+            </div>
+
+            <div class="card-content">
+
+                {% for disease_name, probability in top3 %}
+
+                <div class="prediction-item">
+
+                    <div class="prediction-header">
+
+                        <span class="prediction-name">
+                            {{ disease_name }}
+                        </span>
+
+                        <span class="prediction-percent">
+                            {{ "%.2f"|format(probability * 100) }}%
+                        </span>
+
+                    </div>
+
+                    <div class="progress custom-progress">
+
+                        <div
+                            class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                            role="progressbar"
+                            style="width: {{ (probability * 100)|round(2) }}%;">
+
+                            {{ "%.1f"|format(probability * 100) }}%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         DISCLAIMER
+    ========================== -->
+
+    <section class="disclaimer">
+
+        <div class="disclaimer-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div>
+
+            <h3>Medical Disclaimer</h3>
+
+            <p>
+                This AI healthcare prediction is intended for educational
+                and informational purposes only.
+
+                It should not replace professional medical advice,
+                diagnosis, or treatment.
+
+                Always consult a qualified healthcare professional before
+                making any medical decisions.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         ACTION BUTTONS
+    ========================== -->
+
+    <div class="button-group">
+
+        <a href="{{ url_for('analysis') }}" class="btn-primary-custom">
+
+            <i class="fa-solid fa-rotate-right"></i>
+            Predict Again
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary-custom">
+
+            <i class="fa-solid fa-house"></i>
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

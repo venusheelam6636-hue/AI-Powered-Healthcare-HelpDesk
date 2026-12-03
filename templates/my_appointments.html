@@ -1,0 +1,72 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}My Appointments | AI HealthCare HelpDesk{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Appointments</h2>
+    <p>View your booked doctor appointments below.</p>
+
+    {% if appointments %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Specialty</th>
+                    <th>Appointment Date</th>
+                    <th>Appointment Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.doctor_name }}</td>
+                    <td>{{ appointment.specialty }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>
+    {{ appointment.status }}
+
+    {% if appointment.status != 'Cancelled' %}
+    <form
+        method="POST"
+        action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}"
+        onsubmit="return confirm('Are you sure you want to cancel this appointment?');"
+    >
+        <button type="submit" class="btn btn-danger btn-sm mt-2">
+            Cancel
+        </button>
+    </form>
+    {% endif %}
+</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        You have not booked any appointments yet.
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('doctors') }}" class="btn btn-primary">
+        Book an Appointment
+    </a>
+
+</div>
+
+{% endblock %}
+```

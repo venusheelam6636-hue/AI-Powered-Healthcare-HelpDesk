@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Appointment | AI HealthCare HelpDesk{% endblock %}
+
+{% block content %}
+
+<div style="max-width:650px; margin:50px auto; padding:25px; background:white; border-radius:15px; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center; margin-bottom:25px;">
+        <i class="fa-solid fa-calendar-check"></i>
+        Book Appointment
+    </h2>
+
+    <div style="background:#eaf4ff; padding:18px; border-radius:10px; margin-bottom:25px;">
+
+        <h3>{{ doctor["name"] }}</h3>
+
+        <p><strong>Specialty:</strong> {{ doctor["specialty"] }}</p>
+
+        <p><strong>Qualification:</strong> {{ doctor["qualification"] }}</p>
+
+        <p><strong>Experience:</strong> {{ doctor["experience"] }} years</p>
+
+        <p><strong>Consultation Fee:</strong> ₹{{ doctor["consultation_fee"] }}</p>
+
+    </div>
+
+    {% if error %}
+
+    <div style="background:#ffe5e5; color:#b00020; padding:12px; border-radius:8px; margin-bottom:15px;">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+    <form method="POST">
+
+        <label for="appointment_date"><strong>Select Appointment Date</strong></label>
+
+        <input
+            type="date"
+            id="appointment_date"
+            name="appointment_date"
+            min="{{ now_date }}"
+            required
+            style="width:100%; padding:12px; margin:10px 0 20px; border:1px solid #ccc; border-radius:8px;"
+        >
+
+        <label for="appointment_time"><strong>Select Appointment Time</strong></label>
+
+        <select
+            id="appointment_time"
+            name="appointment_time"
+            required
+            style="width:100%; padding:12px; margin:10px 0 25px; border:1px solid #ccc; border-radius:8px;"
+        >
+
+            <option value="">Choose a time</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="14:00">02:00 PM</option>
+            <option value="15:00">03:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+            <option value="17:00">05:00 PM</option>
+
+        </select>
+
+        <button
+            type="submit"
+            style="width:100%; padding:14px; background:#0875d1; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer;"
+        >
+
+            <i class="fa-solid fa-check"></i>
+            Confirm Appointment
+
+        </button>
+
+    </form>
+
+    <div style="text-align:center; margin-top:20px;">
+
+        <a href="{{ url_for('doctors', specialty=doctor['specialty']) }}">
+            Back to Doctors
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

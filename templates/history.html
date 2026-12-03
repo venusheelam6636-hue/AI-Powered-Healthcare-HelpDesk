@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="history-page">
+
+    <div class="history-header">
+
+        <div>
+
+            <span class="badge-history">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Prediction History
+            </span>
+
+            <h1>Previous Disease Predictions</h1>
+
+            <p>
+                View all your previous AI disease prediction results.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('analysis') }}" class="new-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            New Prediction
+
+        </a>
+
+    </div>
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-search"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search disease...">
+
+    </div>
+
+    <div class="table-card">
+
+        <table id="historyTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Disease</th>
+
+                    <th>Symptoms</th>
+
+                    <th>Confidence</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if history %}
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>{{ item["prediction_date"] }}</td>
+
+                    <td>{{ item["disease"] }}</td>
+
+                    <td>{{ item["symptoms"] }}</td>
+
+                    <td>
+
+                        <span class="view-btn">
+
+                            {{ item["confidence"] }}%
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="empty">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        <h3>No Prediction History</h3>
+
+                        <p>No prediction history found.</p>
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchInput");
+
+search.addEventListener("keyup",function(){
+
+let filter=this.value.toLowerCase();
+
+let rows=document.querySelectorAll("#historyTable tbody tr");
+
+rows.forEach(function(row){
+
+let text=row.innerText.toLowerCase();
+
+row.style.display=text.includes(filter)?"":"none";
+
+});
+
+});
+
+</script>
+
+{% endblock %}

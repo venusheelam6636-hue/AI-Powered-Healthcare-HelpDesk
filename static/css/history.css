@@ -1,0 +1,244 @@
+/* ==========================================
+   AI HEALTHCARE HELPDESK
+   PREDICTION HISTORY
+========================================== */
+
+.history-page{
+    padding:30px;
+    background:#f5f8fc;
+    min-height:100vh;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.history-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+
+    background:linear-gradient(135deg,#0f766e,#14b8a6);
+    color:#fff;
+
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.badge-history{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    background:rgba(255,255,255,.18);
+
+    padding:8px 18px;
+
+    border-radius:40px;
+
+    font-size:14px;
+
+    margin-bottom:15px;
+}
+
+.history-header h1{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.history-header p{
+    color:#ecfeff;
+    line-height:1.7;
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.new-btn{
+    background:#fff;
+    color:#0f766e;
+    padding:14px 24px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    transition:.3s;
+}
+
+.new-btn:hover{
+    background:#0f766e;
+    color:#fff;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.search-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.search-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#6b7280;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 20px 15px 50px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#fff;
+
+    font-size:16px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.search-box input:focus{
+    outline:none;
+    border:2px solid #14b8a6;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#0f766e;
+    color:#fff;
+}
+
+th{
+    padding:18px;
+    text-align:left;
+    font-size:15px;
+}
+
+td{
+    padding:18px;
+    border-bottom:1px solid #eef2f7;
+    color:#4b5563;
+}
+
+tbody tr{
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:#f8fffe;
+}
+
+/* ==========================================
+   VIEW BUTTON
+========================================== */
+
+.view-btn{
+    background:#14b8a6;
+    color:#fff;
+
+    padding:8px 16px;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    transition:.3s;
+}
+
+.view-btn:hover{
+    background:#0f766e;
+    color:#fff;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty{
+    text-align:center;
+    padding:60px;
+}
+
+.empty i{
+    font-size:60px;
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.empty h3{
+    color:#1f2937;
+    margin-bottom:10px;
+}
+
+.empty p{
+    color:#6b7280;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .history-page{
+        padding:20px;
+    }
+
+    .history-header{
+        flex-direction:column;
+        text-align:center;
+        padding:30px;
+    }
+
+    .history-header h1{
+        font-size:28px;
+    }
+
+    .new-btn{
+        width:100%;
+        justify-content:center;
+    }
+
+    .table-card{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:700px;
+    }
+}

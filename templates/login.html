@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | AI HealthCare HelpDesk</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <h2>AI HealthCare HelpDesk</h2>
+
+            </div>
+
+            <!-- Heading -->
+
+            <h1>Welcome Back</h1>
+
+            <p class="subtitle">
+                Sign in to access your AI HealthCare HelpDesk dashboard.
+            </p>
+
+            <!-- Login Form -->
+
+            <form action="/login" method="POST">
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your Email Address"
+                        required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your Password"
+                        required>
+
+                </div>
+
+                <!-- Forgot Password -->
+
+                <div class="forgot-password">
+
+                    <a href="/forgot-password">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <!-- Error Message -->
+
+            {% if error %}
+
+                <p style="color: red; text-align: center; margin-top: 10px;">
+                    {{ error }}
+                </p>
+
+            {% endif %}
+
+            <!-- Register -->
+
+            <div class="bottom-text">
+
+                New to AI HealthCare HelpDesk?
+
+                <a href="/register">Create Account</a>
+
+            </div>
+
+            <!-- Home -->
+
+            <div class="home-link">
+
+                <a href="/">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```

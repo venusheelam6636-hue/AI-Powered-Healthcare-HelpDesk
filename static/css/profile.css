@@ -1,0 +1,199 @@
+/* ==========================================
+   PROFILE PAGE
+========================================== */
+
+.profile-page{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.profile-header{
+    background:linear-gradient(135deg,#0d6efd,#22c1c3);
+    color:#fff;
+    text-align:center;
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.profile-header h1{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.profile-header p{
+    font-size:17px;
+    opacity:.95;
+}
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.profile-card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    display:flex;
+    align-items:center;
+    gap:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.profile-image img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:6px solid #0d6efd;
+    object-fit:cover;
+    box-shadow:0 8px 20px rgba(13,110,253,.25);
+}
+
+.profile-details{
+    flex:1;
+}
+
+.profile-details h2{
+    font-size:34px;
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+.profile-details p{
+    font-size:17px;
+    color:#555;
+    margin-bottom:12px;
+}
+
+.profile-details i{
+    color:#0d6efd;
+    margin-right:10px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:#fff;
+    text-align:center;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+}
+
+.stat-card i{
+    font-size:42px;
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+.stat-card h3{
+    color:#555;
+    margin-bottom:10px;
+}
+
+.stat-card h2{
+    font-size:34px;
+    color:#0d6efd;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn-primary-custom,
+.btn-secondary-custom{
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary-custom{
+    background:linear-gradient(135deg,#0d6efd,#22c1c3);
+}
+
+.btn-secondary-custom{
+    background:#22c55e;
+}
+
+.btn-primary-custom:hover,
+.btn-secondary-custom:hover{
+    transform:translateY(-3px);
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.profile-card{
+    flex-direction:column;
+    text-align:center;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.profile-header h1{
+    font-size:30px;
+}
+
+.profile-image img{
+    width:130px;
+    height:130px;
+}
+
+.profile-details h2{
+    font-size:28px;
+}
+
+.actions{
+    flex-direction:column;
+}
+
+.btn-primary-custom,
+.btn-secondary-custom{
+    width:100%;
+    text-align:center;
+}
+
+}

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-header">
+
+        <h1>
+            <i class="fa-solid fa-user-doctor"></i>
+            My Profile
+        </h1>
+
+        <p>Manage your HealthPredict AI account information.</p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-image">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                 alt="Profile">
+
+        </div>
+
+        <div class="profile-details">
+
+            <h2>{{ session.get('username','User') }}</h2>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                {{ session.get('email','user@example.com') }}
+            </p>
+
+            <p>
+                <i class="fa-solid fa-calendar"></i>
+                Joined HealthPredict AI
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-stethoscope"></i>
+
+            <h3>Predictions</h3>
+
+            <h2>25</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <h3>Health Tips Read</h3>
+
+            <h2>18</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <h3>History Records</h3>
+
+            <h2>32</h2>
+
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="{{ url_for('analysis') }}" class="btn-primary-custom">
+
+            <i class="fa-solid fa-brain"></i>
+
+            New Prediction
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary-custom">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}AI Lab Report Analyzer{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="report-container">
+
+    <div class="report-card">
+
+        <h1>🧪 AI Lab Report Analyzer</h1>
+
+        <p>
+            Upload your laboratory report and let AI explain it in simple English.
+        </p>
+
+        <form action="/analyze_report" method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="report"
+                accept=".pdf"
+                required>
+
+            <button type="submit">
+
+                🤖 Analyze Report
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+{% if analysis %}
+
+<div class="report-result">
+
+    <h2>🩺 AI Report Analysis</h2>
+
+    <div class="result-box">
+
+        {{ analysis|safe }}
+
+    </div>
+
+</div>
+
+{% endif %}
+{% endblock %}

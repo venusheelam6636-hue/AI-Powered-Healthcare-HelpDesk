@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-Powered HealthCare HelpDesk</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!--================ NAVBAR ================-->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>AI HealthCare HelpDesk</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#why choose Us">Why Choose Us</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="/login">Login</a></li>
+
+            <li>
+                <a href="/register" class="register-btn">
+                    Register
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <!--================ HERO SECTION ================-->
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="tag">
+            <i class="fa-solid fa-robot"></i>
+            AI Powered Healthcare Platform
+        </span>
+
+        <h1>
+            Your Smart
+            <span>Healthcare</span><br>
+            Companion
+        </h1>
+
+        <p>
+            AI HealthCare HelpDesk helps users predict diseases from symptoms,
+            analyze laboratory reports, calculate BMI, generate medical reports,
+            and receive intelligent healthcare guidance using Artificial Intelligence and Machine Learning.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/login" class="btn-primary">
+                <i class="fa-solid fa-stethoscope"></i>
+                Start Diagnosis
+            </a>
+
+            <a href="#features" class="btn-secondary">
+                Explore Features
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>Support</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!--================ FEATURES SECTION ================-->
+
+    <section class="features" id="features">
+
+        <div class="section-title">
+
+            <h2>Our AI Healthcare Services</h2>
+
+            <p>
+                Intelligent healthcare tools developed to provide accurate disease
+                prediction and personalized medical assistance.
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+                    <!-- AI Disease Prediction -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-stethoscope"></i>
+            </div>
+
+            <h3>AI Disease Prediction</h3>
+
+            <p>
+                Predict possible diseases instantly using Machine Learning based
+                on the symptoms selected by the user.
+            </p>
+
+        </div>
+
+        <!-- Lab Report Analyzer -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+
+            <h3>Lab Report Analyzer</h3>
+
+            <p>
+                Upload laboratory reports and understand important blood test
+                values with AI-powered explanations.
+            </p>
+
+        </div>
+
+        <!-- AI Assistant -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <h3>AI Health Assistant</h3>
+
+            <p>
+                Chat with an intelligent healthcare assistant to receive
+                health-related guidance and general wellness suggestions.
+            </p>
+
+        </div>
+
+        <!-- BMI -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-weight-scale"></i>
+            </div>
+
+            <h3>BMI Calculator</h3>
+
+            <p>
+                Calculate your Body Mass Index and receive personalized
+                health recommendations based on your BMI category.
+            </p>
+
+        </div>
+
+        <!-- PDF -->
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-file-medical"></i>
+            </div>
+
+            <h3>Medical Report PDF</h3>
+
+            <p>
+                Download a professional medical report containing disease
+                prediction results and healthcare recommendations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ ABOUT =================-->
+
+
+<!--================ WHY CHOOSE US =================-->
+<!--================ WHY CHOOSE US =================-->
+<section class="why choose Us" id="why choose Us">
+
+    <div class="section-title">
+
+        <h2>Why Choose AI HealthCare HelpDesk?</h2>
+
+        <p>
+            We combine Artificial Intelligence and Machine Learning to deliver
+            fast, secure, and reliable healthcare assistance anytime, anywhere.
+        </p>
+
+    </div>
+
+    <div class="feature-container">
+
+        <!-- Card 1 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>AI Powered Analysis</h3>
+
+            <p>
+                Advanced Machine Learning models analyze symptoms and
+                provide accurate disease predictions within seconds.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <h3>Secure & Private</h3>
+
+            <p>
+                Your personal information and prediction history are stored
+                securely with user authentication.
+            </p>
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <h3>Instant Results</h3>
+
+            <p>
+                Get disease predictions, precautions, diets and
+                healthcare recommendations instantly.
+            </p>
+        </div>
+
+        <!-- Card 4 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h3>Personalized Guidance</h3>
+
+            <p>
+                Receive personalized precautions, exercise plans,
+                dietary suggestions and wellness tips.
+            </p>
+        </div>
+
+        <!-- Card 5 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+
+            <h3>Responsive Design</h3>
+
+            <p>
+                Access the platform easily from desktop,
+                tablet or mobile with a fully responsive interface.
+            </p>
+        </div>
+
+        <!-- Card 6 -->
+
+        <div class="card">
+            <div class="icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <h3>24×7 Availability</h3>
+
+            <p>
+                Healthcare assistance is always available whenever
+                you need it through our AI-powered platform.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ HOW IT WORKS =================-->
+
+<section class="how-it-works" id="how">
+
+    <div class="section-title">
+
+        <h2>How It Works</h2>
+
+        <p>
+            Get healthcare assistance in five simple steps.
+        </p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">1</div>
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            <h3>Create an Account</h3>
+
+            <p>
+                Register and securely log in to access all
+                AI healthcare services.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">2</div>
+
+            <i class="fa-solid fa-notes-medical"></i>
+
+            <h3>Select Symptoms</h3>
+
+            <p>
+                Choose your symptoms from the available list
+                or use other healthcare tools.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">3</div>
+
+            <i class="fa-solid fa-microchip"></i>
+
+            <h3>AI Processing</h3>
+
+            <p>
+                The Machine Learning model analyzes the
+                symptoms and predicts the most probable disease.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">4</div>
+
+            <i class="fa-solid fa-file-waveform"></i>
+
+            <h3>View Results</h3>
+
+            <p>
+                View disease prediction, precautions,
+                medicines, workouts and diet recommendations.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">5</div>
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            <h3>Download Report</h3>
+
+            <p>
+                Download a professional PDF report
+                containing your prediction and health advice.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ CALL TO ACTION =================-->
+
+<section class="cta">
+
+    <div class="cta-content">
+
+        <h2>Start Your AI Healthcare Journey Today</h2>
+
+        <p>
+            Experience intelligent healthcare with AI-powered disease prediction,
+            lab report analysis, BMI calculation, downloadable medical reports,
+            and personalized health recommendations.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/register" class="btn-primary">
+                <i class="fa-solid fa-user-plus"></i>
+                Get Started
+            </a>
+
+            <a href="/login" class="btn-secondary">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ FOOTER =================-->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>
+            <i class="fa-solid fa-heart-pulse"></i>
+            AI HealthCare HelpDesk
+        </h2>
+
+        <p>
+            AI HealthCare HelpDesk is an intelligent healthcare platform
+            developed using Flask, Machine Learning, Artificial Intelligence,
+            HTML, CSS, Bootstrap, and SQLite. The system helps users predict
+            diseases, analyze laboratory reports, calculate BMI, and generate
+            professional medical reports through a simple and user-friendly interface.
+        </p>
+
+        <p class="copyright">
+            © 2026 AI HealthCare HelpDesk. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>

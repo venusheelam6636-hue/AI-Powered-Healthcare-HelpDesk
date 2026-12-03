@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Chat History{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <div class="chat-header">
+
+        <div class="header-left">
+
+            <div class="bot-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <div>
+                <h2>Chat History</h2>
+                <p>Previous AI Healthcare Conversations</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="chat-body">
+
+        {% if chats %}
+
+            {% for chat in chats %}
+
+            <!-- User -->
+
+            <div class="message user">
+
+                <div class="bubble user-bubble">
+
+                    <strong>👤 You</strong>
+
+                    <hr>
+
+                    {{ chat.question }}
+
+                    <br><br>
+
+                    <small>{{ chat.chat_date }}</small>
+
+                </div>
+
+            </div>
+
+            <!-- AI -->
+
+            <div class="message bot">
+
+                <div class="bubble bot-bubble">
+
+                    <strong>🤖 AI Health Assistant</strong>
+
+                    <hr>
+
+                    <div class="ai-response">
+
+                        {{ chat.answer }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <div class="welcome-chat">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <h2>No Chat History</h2>
+
+            <p>
+
+                Start chatting with the AI Health Assistant.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

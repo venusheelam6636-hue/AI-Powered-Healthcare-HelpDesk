@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}AI Health Assistant{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="chat-layout">
+
+
+    <!-- =========================
+         LEFT SIDEBAR
+    ========================== -->
+
+    <aside class="chat-sidebar">
+
+
+        <!-- New Chat Button -->
+
+        <button
+            class="new-chat-btn"
+            id="newChatBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            <span>New Chat</span>
+
+        </button>
+
+
+        <!-- Sidebar Title -->
+
+        <div class="history-title">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Recent Chats
+
+        </div>
+
+
+        <!-- Chat History -->
+
+        <div class="conversation-list" id="conversationList">
+
+            <div class="empty-history">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <p>Your conversations will appear here.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-footer">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <span>AI HealthCare HelpDesk</span>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CHAT AREA
+    ========================== -->
+
+    <div class="chat-container">
+
+
+        <!-- Header -->
+
+        <div class="chat-header">
+
+
+            <div class="header-left">
+
+
+                <div class="bot-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>AI Health Assistant</h2>
+
+                    <p>Your Personal Healthcare Companion</p>
+
+                </div>
+
+
+            </div>
+
+
+            <span class="status">
+
+                <i class="fa-solid fa-circle"></i>
+
+                Online
+
+            </span>
+
+
+        </div>
+
+
+
+        <!-- Chat Body -->
+
+        <div class="chat-body" id="chatBody">
+
+
+            {% if answer %}
+
+
+                <!-- User Message -->
+
+                <div class="message user">
+
+                    <div class="bubble user-bubble">
+
+                        <strong>👤 You</strong>
+
+                        <hr>
+
+                        {{ request.form.question }}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI Message -->
+
+                <div class="message bot">
+
+                    <div class="bubble bot-bubble">
+
+                        <strong>🤖 AI Health Assistant</strong>
+
+                        <hr>
+
+                        <div class="ai-response">
+
+                            {{ answer | safe }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- Welcome Screen -->
+
+                <div class="welcome-chat">
+
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+
+                    <h2>Welcome 👋</h2>
+
+
+                    <p>
+                        Ask me any healthcare question.
+                    </p>
+
+
+                    <div class="example">
+
+    <strong>Examples</strong>
+
+    <div class="example-questions">
+
+        <button type="button" class="example-question">
+            I have a headache
+        </button>
+
+        <button type="button" class="example-question">
+            What is diabetes?
+        </button>
+
+        <button type="button" class="example-question">
+            How can I reduce fever?
+        </button>
+
+        <button type="button" class="example-question">
+            Healthy diet tips
+        </button>
+
+    </div>
+
+</div>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- =========================
+             CHAT INPUT
+        ========================== -->
+
+        <form id="chatForm">
+
+
+            <div class="chat-input">
+
+
+                <input
+                    type="text"
+                    name="question"
+                    id="question"
+                    placeholder="Type your health question..."
+                    autocomplete="off"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    id="sendBtn"
+                >
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- Chatbot JavaScript -->
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+
+{% endblock %}

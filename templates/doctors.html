@@ -1,0 +1,268 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Doctors | AI HealthCare HelpDesk{% endblock %}
+
+{% block css %}
+<style>
+    .doctors-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .doctors-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .doctors-header h1 {
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .doctors-header p {
+        color: #777;
+        font-size: 16px;
+    }
+
+    .specialty-box {
+        background: #eaf4ff;
+        border-radius: 12px;
+        padding: 18px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .specialty-box h3 {
+        margin: 0;
+        color: #1769aa;
+    }
+
+    .doctor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .doctor-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        transition: 0.3s;
+        border: 1px solid #eee;
+    }
+
+    .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .doctor-icon {
+        width: 85px;
+        height: 85px;
+        background: #e6f2ff;
+        color: #0875d1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        margin: 0 auto 18px;
+    }
+
+    .doctor-card h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .doctor-specialty {
+        color: #0875d1;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .doctor-details {
+        text-align: left;
+        margin: 18px 0;
+        line-height: 2;
+        color: #555;
+    }
+
+    .doctor-details i {
+        width: 22px;
+        color: #0875d1;
+    }
+
+    .book-btn {
+        display: inline-block;
+        width: 100%;
+        padding: 12px;
+        background: #0875d1;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .book-btn:hover {
+        background: #055ba5;
+        color: white;
+    }
+
+    .no-doctors {
+        text-align: center;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 22px;
+        background: #444;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .back-btn:hover {
+        background: #222;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="doctors-page">
+
+    <!-- HEADER -->
+
+    <div class="doctors-header">
+
+        <h1>
+            <i class="fa-solid fa-user-doctor"></i>
+            Find Your Doctor
+        </h1>
+
+        <p>
+            Find a suitable medical specialist based on your
+            AI-generated disease prediction.
+        </p>
+
+    </div>
+
+    <!-- RECOMMENDED SPECIALTY -->
+
+    {% if specialty %}
+
+    <div class="specialty-box">
+
+        <h3>
+            <i class="fa-solid fa-stethoscope"></i>
+            Recommended Specialty: {{ specialty }}
+        </h3>
+
+    </div>
+
+    {% endif %}
+
+    <!-- DOCTOR LIST -->
+
+    {% if doctors %}
+
+    <div class="doctor-grid">
+
+        {% for doctor in doctors %}
+
+        <div class="doctor-card">
+
+            <div class="doctor-icon">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <h2>{{ doctor["name"] }}</h2>
+
+            <div class="doctor-specialty">
+                {{ doctor["specialty"] }}
+            </div>
+
+            <div class="doctor-details">
+
+                <div>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    {{ doctor["qualification"] }}
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-briefcase"></i>
+                    {{ doctor["experience"] }} Years Experience
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    {{ doctor["availability"] }}
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    ₹{{ doctor["consultation_fee"] }}
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('book_appointment', doctor_id=doctor['id']) }}"
+               class="book-btn">
+
+                <i class="fa-solid fa-calendar-check"></i>
+                Book Appointment
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-doctors">
+
+        <i class="fa-solid fa-user-doctor fa-3x"></i>
+
+        <h2>No Doctors Available</h2>
+
+        <p>
+            No doctors were found for the selected specialty.
+            Please consult a General Physician or try again later.
+        </p>
+
+        <a href="{{ url_for('doctors') }}" class="book-btn">
+            View All Doctors
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <!-- BACK BUTTON -->
+
+    <div style="text-align:center;">
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            <i class="fa-solid fa-house"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

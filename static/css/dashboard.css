@@ -1,0 +1,457 @@
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard{
+    padding:30px;
+    background:#f5f8fc;
+    min-height:100vh;
+}
+
+/* ===========================
+   WELCOME CARD
+=========================== */
+
+.welcome-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+
+    background:linear-gradient(135deg,#0f766e,#14b8a6);
+
+    color:#fff;
+
+    border-radius:24px;
+
+    padding:45px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+    margin-bottom:45px;
+
+    overflow:hidden;
+}
+
+.welcome-left{
+    flex:1;
+}
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:rgba(255,255,255,.18);
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    font-size:14px;
+
+    margin-bottom:20px;
+}
+
+.welcome-left h1{
+
+    font-size:40px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+}
+
+.welcome-left p{
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    max-width:700px;
+
+    color:#f4f4f4;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.welcome-buttons{
+
+    margin-top:30px;
+}
+
+.start-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    text-decoration:none;
+
+    background:#fff;
+
+    color:#0f766e;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+
+    background:#ecfeff;
+
+    transform:translateY(-3px);
+}
+
+/* ===========================
+   HERO ICON
+=========================== */
+
+.welcome-right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.hero-circle{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.hero-icon{
+
+    font-size:80px;
+
+    color:white;
+}
+
+/* ===========================
+   SECTION TITLE
+=========================== */
+
+.section-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+    margin-bottom:8px;
+}
+
+.section-title i{
+
+    color:#0f766e;
+
+    margin-right:10px;
+}
+
+.section-subtitle{
+
+    color:#6b7280;
+
+    margin-bottom:35px;
+
+    font-size:16px;
+}
+/* ===========================
+   SERVICES GRID
+=========================== */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* ===========================
+   SERVICE CARD
+=========================== */
+
+.service-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:all .35s ease;
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+    border:1px solid #eef2f7;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.service-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(90deg,#0f766e,#14b8a6);
+}
+
+.service-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 45px rgba(15,118,110,.18);
+}
+
+/* ===========================
+   SERVICE ICON
+=========================== */
+
+.service-icon{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:18px;
+
+    background:linear-gradient(135deg,#0f766e,#14b8a6);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.service-icon i{
+
+    color:#fff;
+
+    font-size:32px;
+}
+
+/* ===========================
+   SERVICE TEXT
+=========================== */
+
+.service-card h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+    margin-bottom:15px;
+}
+
+.service-card p{
+
+    color:#6b7280;
+
+    line-height:1.7;
+
+    font-size:15px;
+
+    flex:1;
+
+    margin-bottom:25px;
+}
+
+/* ===========================
+   SERVICE BUTTON
+=========================== */
+
+.service-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    width:fit-content;
+
+    text-decoration:none;
+
+    background:#0f766e;
+
+    color:#ffffff;
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.service-btn:hover{
+
+    background:#14b8a6;
+
+    color:#fff;
+
+    transform:translateY(-3px);
+}
+
+.service-btn i{
+
+    transition:.3s;
+}
+
+.service-btn:hover i{
+
+    transform:translateX(5px);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:992px){
+
+    .welcome-card{
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    .welcome-left p{
+
+        max-width:100%;
+    }
+
+    .welcome-buttons{
+
+        display:flex;
+
+        justify-content:center;
+    }
+
+    .hero-circle{
+
+        width:150px;
+
+        height:150px;
+    }
+
+    .hero-icon{
+
+        font-size:65px;
+    }
+}
+
+@media (max-width:768px){
+
+    .dashboard{
+
+        padding:20px;
+    }
+
+    .welcome-card{
+
+        padding:30px;
+    }
+
+    .welcome-left h1{
+
+        font-size:30px;
+    }
+
+    .section-title{
+
+        font-size:24px;
+    }
+
+    .services-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .service-card{
+
+        padding:25px;
+    }
+}
+.service-actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:20px;
+}
+
+.history-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    padding:12px;
+
+    border:2px solid #0f766e;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:#0f766e;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.history-btn:hover{
+    background:#0f766e;
+    color:#fff;
+}

@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Prediction | AI HealthCare HelpDesk{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analysis.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="analysis-page">
+
+    <!-- =========================
+        PAGE HEADER
+    ========================== -->
+
+    <section class="analysis-header">
+
+        <div class="header-left">
+
+            <span class="badge">
+
+                <i class="fa-solid fa-brain"></i>
+
+                AI Disease Prediction
+
+            </span>
+
+            <h1>
+
+                AI-Powered Disease Prediction
+
+            </h1>
+
+            <p>
+
+                Select your symptoms and let our Artificial Intelligence model
+                predict the most probable disease. The prediction also includes
+                medications, precautions, recommended diet plans, and workout suggestions.
+
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="hero-circle">
+
+                <i class="fa-solid fa-heart-pulse hero-icon"></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         SEARCH BAR
+    ========================== -->
+
+    <section class="search-card">
+
+        <div class="search-title">
+
+            <h3>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search Symptoms
+
+            </h3>
+
+            <span id="selectedCount" class="selected-badge">
+
+                Selected : 0
+
+            </span>
+
+        </div>
+
+        <input
+            type="text"
+            id="searchSymptom"
+            class="search-box"
+            placeholder="Type a symptom (Example: Fever, Headache, Cough)...">
+
+    </section>
+
+    <!-- =========================
+         PREDICTION FORM
+    ========================== -->
+
+    <form action="/predict" method="POST">
+
+        <section class="symptom-card">
+
+            <div class="card-title">
+
+                <h3>
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                    Select Your Symptoms
+
+                </h3>
+
+                <p>
+
+                    Choose one or more symptoms from the list below.
+
+                </p>
+
+            </div>
+
+            <div class="row">
+                                {% for symptom in symptoms %}
+
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-4 symptom-item">
+
+                    <label class="symptom-box">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="{{ symptom }}">
+
+                        <div class="symptom-content">
+
+                            <div class="symptom-icon">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            </div>
+
+                            <div class="symptom-text">
+
+                                <h5>
+
+                                    {{ symptom.replace("_"," ").title() }}
+
+                                </h5>
+
+                                <small>
+
+                                    Select this symptom if you are experiencing it.
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             ACTION SECTION
+        ========================== -->
+
+        <section class="action-card">
+
+            <div class="action-left">
+
+                <h4>
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    Before Predicting
+
+                </h4>
+
+                <ul>
+
+                    <li>Select one or more symptoms.</li>
+
+                    <li>Use the search box to quickly find symptoms.</li>
+
+                    <li>More selected symptoms generally improve prediction accuracy.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="action-right">
+
+                <button type="submit" class="predict-btn">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    Predict Disease
+
+                </button>
+
+            </div>
+
+        </section>
+                <!-- =========================
+             HELP SECTION
+        ========================== -->
+
+        <section class="help-card">
+
+            <div class="help-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <div class="help-content">
+
+                <h3>Important Information</h3>
+
+                <p>
+
+                    This AI prediction is intended to assist users by providing
+                    possible disease predictions based on selected symptoms.
+                    It should not replace professional medical advice,
+                    diagnosis, or treatment. Always consult a qualified
+                    healthcare professional for medical decisions.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </form>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// ---------------------------
+// Search Symptoms
+// ---------------------------
+
+document.getElementById("searchSymptom").addEventListener("keyup", function () {
+
+    let value = this.value.toLowerCase();
+
+    let symptoms = document.querySelectorAll(".symptom-item");
+
+    symptoms.forEach(function(item){
+
+        if(item.innerText.toLowerCase().includes(value)){
+
+            item.style.display = "";
+
+        }else{
+
+            item.style.display = "none";
+
+        }
+
+    });
+
+});
+
+// ---------------------------
+// Selected Counter
+// ---------------------------
+
+const checkboxes = document.querySelectorAll("input[name='symptoms']");
+
+const counter = document.getElementById("selectedCount");
+
+function updateCounter(){
+
+    let total = document.querySelectorAll("input[name='symptoms']:checked").length;
+
+    counter.innerHTML = "Selected : " + total;
+
+}
+
+checkboxes.forEach(function(box){
+
+    box.addEventListener("change", updateCounter);
+
+});
+
+// ---------------------------
+// Scroll To Top
+// ---------------------------
+
+window.onload = function(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI HealthCare HelpDesk{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- =========================
+         WELCOME SECTION
+    ========================== -->
+
+    <section class="welcome-card">
+
+        <div class="welcome-left">
+
+            <span class="badge">
+                <i class="fa-solid fa-heart-pulse"></i>
+                AI-Powered Healthcare Platform
+            </span>
+
+            <h1>Welcome Back 👋</h1>
+
+            <p>
+                Welcome to <strong>AI HealthCare HelpDesk</strong>.
+                Your all-in-one healthcare platform designed to simplify
+                disease prediction, health analysis, and wellness management
+                using Artificial Intelligence.
+            </p>
+
+            <div class="welcome-buttons">
+
+                <a href="#services" class="start-btn">
+                    <i class="fa-solid fa-compass"></i>
+                    Explore Services
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="welcome-right">
+
+            <div class="hero-circle">
+                <i class="fa-solid fa-heart-pulse hero-icon"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OUR HEALTHCARE SERVICES
+    ========================== -->
+
+    <section id="services">
+
+        <h2 class="section-title">
+            <i class="fa-solid fa-layer-group"></i>
+            Our Healthcare Services
+        </h2>
+
+        <p class="section-subtitle">
+            Select any service below to begin your healthcare journey.
+        </p>
+
+
+        <div class="services-grid">
+
+
+            <!-- =========================
+                 DISEASE PREDICTION
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+
+                <h3>Disease Prediction</h3>
+
+                <p>
+                    Predict possible diseases using AI by analyzing your
+                    symptoms quickly and accurately.
+                </p>
+
+                <div class="service-actions">
+
+                    <a href="{{ url_for('analysis') }}" class="service-btn">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        Start Prediction
+                    </a>
+
+                    <a href="{{ url_for('history') }}" class="history-btn">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Prediction History
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 LAB REPORT ANALYZER
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <h3>Lab Report Analyzer</h3>
+
+                <p>
+                    Upload laboratory reports and receive AI-powered analysis
+                    with easy-to-understand insights.
+                </p>
+
+                <a href="{{ url_for('report_analyzer') }}" class="service-btn">
+                    Open Service
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 AI HEALTH ASSISTANT
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h3>AI Health Assistant</h3>
+
+                <p>
+                    Chat with your intelligent healthcare assistant for general
+                    health guidance and wellness support.
+                </p>
+
+                <a href="{{ url_for('chatbot') }}" class="service-btn">
+                    Open Service
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 BMI CALCULATOR
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-weight-scale"></i>
+                </div>
+
+                <h3>BMI Calculator</h3>
+
+                <p>
+                    Calculate your Body Mass Index and understand whether your
+                    weight is within a healthy range.
+                </p>
+
+                <a href="{{ url_for('bmi') }}" class="service-btn">
+                    Open Service
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 HEALTH TIPS
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h3>Health Tips</h3>
+
+                <p>
+                    Explore daily healthcare tips, nutrition advice, fitness
+                    suggestions, and wellness recommendations.
+                </p>
+
+                <a href="{{ url_for('healthtips') }}" class="service-btn">
+                    Read Tips
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 MY APPOINTMENTS
+            ========================== -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <h3>My Appointments</h3>
+
+                <p>
+                    View your booked doctor appointments, check appointment dates,
+                    and manage your bookings.
+                </p>
+
+                <a href="{{ url_for('my_appointments') }}" class="service-btn">
+                    View Appointments
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
